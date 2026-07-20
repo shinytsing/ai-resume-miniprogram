@@ -1,0 +1,70 @@
+<view class="history-page" wx:if="{{record}}">
+  <view class="summary-card card">
+    <view class="summary-top">
+      <view class="summary-text">
+        <text class="summary-title">{{record.jobTitle}}</text>
+        <text class="summary-meta">{{record.meta}}</text>
+      </view>
+      <view class="summary-score">
+        <text class="summary-score-num">{{record.score}}</text>
+        <text class="summary-score-label">匹配度</text>
+      </view>
+    </view>
+    <text class="summary-company" wx:if="{{record.company}}">目标公司：{{record.company}}</text>
+  </view>
+
+  <view class="section">
+    <view class="section-title">
+      <text class="section-title-text">优化版本</text>
+      <text class="section-badge">{{record.versions.length}}</text>
+    </view>
+    <view class="card list-card">
+      <view
+        class="list-row"
+        wx:for="{{record.versions}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        data-name="{{item.name}}"
+        data-score="{{item.score}}"
+        data-role-type="{{item.role_type}}"
+        data-history-id="{{record.id}}"
+        bindtap="goPreview"
+      >
+        <view class="row-rank">{{index + 1}}</view>
+        <view class="row-body">
+          <text class="row-title">{{item.name}}</text>
+          <text class="row-sub" wx:if="{{item.pdfDisplayName}}">{{item.pdfDisplayName}}</text>
+        </view>
+        <view class="row-score">
+          <text class="row-score-num">{{item.score}}</text>
+          <text class="row-score-label">匹配度</text>
+        </view>
+        <view class="row-arrow"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">
+      <text class="section-title-text">导出记录</text>
+    </view>
+    <view class="card list-card" wx:if="{{exports.length > 0}}">
+      <view class="list-row static" wx:for="{{exports}}" wx:key="id">
+        <view class="row-icon">📄</view>
+        <view class="row-body">
+          <text class="row-title">{{item.name}}</text>
+          <text class="row-sub">{{item.format}} · {{item.date}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="card empty-state mini" wx:else>
+      <text class="empty-desc">暂无导出记录</text>
+    </view>
+  </view>
+</view>
+
+<view class="history-page empty-state" wx:else>
+  <view class="empty-icon">😕</view>
+  <text class="empty-title">记录不存在</text>
+  <button class="btn-primary empty-btn" bindtap="goBack">返回</button>
+</view>

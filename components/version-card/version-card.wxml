@@ -1,0 +1,32 @@
+<view class="version-card fade-in-up" style="animation-delay: {{delay}}ms;">
+  <view class="version-header">
+    <view class="version-icon" style="background: {{version.color}}15;">
+      <view class="version-icon-dot" style="background: {{version.color}};"></view>
+    </view>
+    <view class="version-info">
+      <text class="version-name">{{version.name}}</text>
+      <text class="version-summary">{{version.summary}}</text>
+    </view>
+    <view class="version-score-badge">
+      <text class="version-score-num">{{version.score}}</text>
+      <text class="version-score-label">匹配度</text>
+    </view>
+  </view>
+
+  <view class="highlights-toggle" bindtap="toggleHighlights">
+    <text class="highlights-label">优化要点</text>
+    <view class="highlights-arrow {{expanded ? 'expanded' : ''}}"></view>
+  </view>
+
+  <view class="highlights-list" wx:if="{{expanded && version.highlights.length > 0}}">
+    <view class="highlight-item" wx:for="{{version.highlights}}" wx:key="*this">
+      <view class="highlight-dot" style="background: {{version.color}};"></view>
+      <text class="highlight-text">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="version-actions">
+    <button class="action-btn preview-btn" bindtap="onPreview">预览</button>
+    <button class="action-btn export-btn" bindtap="onExport">导出</button>
+  </view>
+</view>

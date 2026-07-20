@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "简历详情",
+  "usingComponents": {
+    "score-ring": "/components/score-ring/score-ring"
+  }
+}

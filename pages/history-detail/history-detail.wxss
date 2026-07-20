@@ -1,0 +1,168 @@
+.history-page {
+  min-height: 100vh;
+  padding: 24rpx 32rpx calc(32rpx + var(--safe-bottom));
+  box-sizing: border-box;
+}
+
+.summary-card {
+  padding: 32rpx;
+}
+
+.summary-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 24rpx;
+}
+
+.summary-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.summary-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.45;
+  word-break: break-all;
+}
+
+.summary-meta {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.summary-company {
+  display: block;
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--border-color);
+  font-size: 26rpx;
+  color: var(--primary);
+}
+
+.summary-score {
+  flex-shrink: 0;
+  min-width: 112rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  background: rgba(0, 122, 255, 0.08);
+  text-align: center;
+}
+
+.summary-score-num {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.summary-score-label {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+.list-card {
+  overflow: hidden;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 28rpx 32rpx;
+}
+
+.list-row + .list-row {
+  border-top: 1rpx solid var(--border-color);
+}
+
+.row-rank,
+.row-icon {
+  width: 44rpx;
+  height: 44rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.row-icon {
+  border-radius: 14rpx;
+  font-size: 24rpx;
+  background: var(--primary-light);
+}
+
+.row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.45;
+  word-break: break-all;
+}
+
+.row-sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.row-score {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 72rpx;
+}
+
+.row-score-num {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.row-score-label {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: var(--text-secondary);
+}
+
+.row-arrow {
+  flex-shrink: 0;
+  width: 14rpx;
+  height: 14rpx;
+  border-top: 3rpx solid var(--text-tertiary);
+  border-right: 3rpx solid var(--text-tertiary);
+  transform: rotate(45deg);
+}
+
+.empty-state.mini {
+  padding: 48rpx;
+}
+
+.empty-btn {
+  width: 320rpx !important;
+  height: 80rpx !important;
+}

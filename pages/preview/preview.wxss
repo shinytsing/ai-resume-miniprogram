@@ -1,0 +1,216 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 24rpx 32rpx 0;
+  box-sizing: border-box;
+}
+
+.preview-toolbar {
+  padding: 24rpx 32rpx;
+  flex-shrink: 0;
+}
+
+.toolbar-info {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.toolbar-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.toolbar-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.toolbar-score {
+  flex-shrink: 0;
+}
+
+.toolbar-badge {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 88rpx;
+  padding: 10rpx 16rpx;
+  border-radius: 16rpx;
+  background: rgba(0, 122, 255, 0.1);
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.toolbar-badge-num {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.toolbar-badge-label {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+}
+
+.zoom-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-color);
+  border-radius: 50%;
+  font-size: 36rpx;
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+.zoom-btn::after {
+  border: none;
+}
+
+.zoom-value {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-secondary);
+  min-width: 80rpx;
+  text-align: center;
+}
+
+.preview-scroll {
+  flex: 1;
+  margin-top: 24rpx;
+  height: 0;
+}
+
+.preview-original {
+  padding-bottom: 32rpx;
+}
+
+.pdf-preview-img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  background: #fff;
+}
+
+.preview-hint {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.resume-page {
+  padding: 40rpx 32rpx;
+  margin-bottom: 32rpx;
+}
+
+.resume-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid rgba(60, 60, 67, 0.08);
+}
+
+.resume-avatar {
+  width: 120rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+  background: var(--bg-color);
+}
+
+.resume-header-text {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.resume-header-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.resume-header-sub {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  color: var(--primary);
+}
+
+.resume-full {
+  display: block;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.resume-editor {
+  width: 100%;
+  min-height: 800rpx;
+  color: var(--text-primary);
+  line-height: 1.75;
+}
+
+.export-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  padding: 24rpx 0 calc(24rpx + var(--safe-bottom));
+  flex-shrink: 0;
+}
+
+.export-btn {
+  flex: 1;
+  min-width: 200rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  margin: 0;
+  padding: 0;
+}
+
+.export-btn::after {
+  border: none;
+}
+
+.pdf-btn {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.jpg-btn {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.edit-btn {
+  background: #fff;
+  color: var(--text-primary);
+  border: 1rpx solid var(--border-color);
+}

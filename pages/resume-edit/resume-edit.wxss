@@ -1,0 +1,69 @@
+.form-card {
+  padding: 32rpx;
+}
+
+.field {
+  margin-bottom: 32rpx;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12rpx;
+}
+
+.hint {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-bottom: 16rpx;
+}
+
+.input {
+  height: 80rpx;
+  padding: 0 24rpx;
+  background: var(--bg-color);
+  border-radius: var(--radius-md);
+  font-size: 28rpx;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 560rpx;
+  padding: 24rpx;
+  background: var(--bg-color);
+  border-radius: var(--radius-md);
+  font-size: 26rpx;
+  line-height: 1.7;
+  box-sizing: border-box;
+}
+
+.char-count {
+  display: block;
+  margin-top: 12rpx;
+  text-align: right;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.save-btn {
+  margin-top: 32rpx;
+}
+
+.loading-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.loading-text {
+  color: var(--text-secondary);
+  font-size: 28rpx;
+}

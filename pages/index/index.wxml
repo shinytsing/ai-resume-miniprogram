@@ -1,0 +1,165 @@
+<view class="page">
+  <view class="page-header">
+    <text class="page-title">简历优化</text>
+    <text class="page-subtitle">输入职位描述，一键生成多版本优化简历</text>
+  </view>
+
+  <!-- 职位描述 -->
+  <view class="section">
+    <view class="input-card card">
+      <view class="input-label">
+        <text class="label-text">职位描述</text>
+        <text class="label-required">*</text>
+      </view>
+      <textarea
+        class="job-textarea"
+        placeholder="粘贴或输入目标岗位的职位描述（JD）..."
+        placeholder-class="placeholder"
+        maxlength="2000"
+        value="{{jobDescription}}"
+        bindinput="onJobInput"
+        auto-height
+      />
+      <view class="char-count">{{jobDescription.length}}/2000</view>
+    </view>
+  </view>
+
+  <!-- 简历选择 -->
+  <view class="section">
+    <view class="input-card card">
+      <view class="input-label">
+        <text class="label-text">选择简历</text>
+      </view>
+      <view class="resume-selector" bindtap="toggleResumePicker" wx:if="{{resumes.length > 0}}">
+        <view class="selector-left">
+          <view class="doc-icon">📄</view>
+          <view class="selector-info">
+            <text class="selector-title">{{selectedResume.title || '请选择简历'}}</text>
+            <text class="selector-desc" wx:if="{{selectedResume.id}}">更新于 {{selectedResume.updatedAt}} · {{selectedResume.pages}}页</text>
+          </view>
+        </view>
+        <view class="selector-arrow {{showResumePicker ? 'open' : ''}}"></view>
+      </view>
+
+      <view class="card empty-state mini" wx:if="{{resumes.length === 0}}">
+        <view class="empty-icon">📄</view>
+        <text class="empty-title">暂无简历</text>
+        <text class="empty-desc">请先上传简历，再输入 JD 生成匹配版本</text>
+        <button class="btn-primary empty-btn" bindtap="goUpload">上传简历</button>
+      </view>
+
+      <view class="resume-dropdown" wx:if="{{showResumePicker && resumes.length > 0}}">
+        <view
+          class="dropdown-item {{selectedResume.id === item.id ? 'active' : ''}}"
+          wx:for="{{resumes}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="selectResume"
+        >
+          <view class="doc-icon small">📄</view>
+          <view class="dropdown-info">
+            <text class="dropdown-title">{{item.title}}</text>
+            <text class="dropdown-desc">{{item.updatedAt}} · {{item.pages}}页</text>
+          </view>
+          <view class="check-icon" wx:if="{{selectedResume.id === item.id}}">✓</view>
+        </view>
+        <view class="dropdown-item upload-item" bindtap="goUpload">
+          <view class="upload-icon">+</view>
+          <text class="upload-text">上传新简历</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <view class="section">
+    <button
+      class="btn-primary {{generating ? 'loading' : ''}} {{canGenerate ? '' : 'btn-muted'}}"
+      bindtap="handleGenerate"
+      disabled="{{generating}}"
+    >
+      <view class="spinner" wx:if="{{generating}}"></view>
+      <text>{{generating ? '正在生成中...' : '✨ 生成匹配简历'}}</text>
+    </button>
+    <text class="generate-hint" wx:if="{{!canGenerate && !generating}}">
+      {{!selectedResume.id ? '请先上传并选择一份简历' : 'JD 还需输入至少 10 个字'}}
+    </text>
+    <text class="generate-error" wx:if="{{generateError}}">{{generateError}}</text>
+  </view>
+
+  <!-- 生成结果 -->
+  <view class="section" wx:if="{{versions.length > 0}}">
+    <view class="section-title">
+      <text class="section-title-text">优化版本</text>
+      <text class="section-badge">{{versions.length}}</text>
+    </view>
+    <version-card
+      wx:for="{{versions}}"
+      wx:key="versionId"
+      version="{{item}}"
+      delay="{{index * 120}}"
+      bind:preview="onPreview"
+      bind:export="onExport"
+    />
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="section-title-text">历史记录</text>
+      <text class="section-badge" wx:if="{{history.length}}">{{history.length}}</text>
+    </view>
+
+    <view class="card" wx:if="{{history.length > 0}}">
+      <view class="history-hint">点击记录展开版本，点击版本可预览</view>
+      <view
+        class="history-item"
+        wx:for="{{history}}"
+        wx:key="id"
+      >
+        <view class="history-header" data-id="{{item.id}}" bindtap="toggleHistory">
+          <view class="history-info">
+            <text class="history-title">{{item.jobTitle}}</text>
+            <text class="history-meta">{{item.meta}}</text>
+          </view>
+          <view class="history-score-wrap">
+            <text class="history-score">{{item.score}}</text>
+            <text class="history-score-label">匹配度</text>
+          </view>
+          <view class="history-arrow {{expandedHistory === item.id ? 'expanded' : ''}}"></view>
+        </view>
+
+        <view class="history-detail" wx:if="{{expandedHistory === item.id}}">
+          <view
+            class="history-version"
+            wx:for="{{item.versions}}"
+            wx:for-item="ver"
+            wx:key="id"
+            data-history-id="{{item.id}}"
+            data-version-id="{{ver.id}}"
+            data-name="{{ver.name}}"
+            data-score="{{ver.score}}"
+            bindtap="onHistoryPreview"
+          >
+            <text class="history-version-name">{{ver.name}}</text>
+            <text class="history-version-score">匹配度 {{ver.score}} 分</text>
+          </view>
+          <view class="history-view-all" data-id="{{item.id}}" bindtap="goHistoryDetail">
+            查看详情 →
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card empty-state" wx:else>
+      <view class="empty-icon">📋</view>
+      <text class="empty-title">暂无历史记录</text>
+      <text class="empty-desc">输入职位描述并生成优化简历后，记录将显示在这里</text>
+    </view>
+  </view>
+</view>
+
+<!-- Toast -->
+<view class="toast {{showToast ? 'show' : ''}}" wx:if="{{toastMessage}}">
+  <text>{{toastMessage}}</text>
+</view>

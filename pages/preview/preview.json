@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "预览",
+  "usingComponents": {
+    "score-ring": "/components/score-ring/score-ring"
+  }
+}

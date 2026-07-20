@@ -1,0 +1,71 @@
+<view class="page" wx:if="{{resume}}">
+  <view class="preview-card card">
+    <view class="preview-header">
+      <image
+        wx:if="{{resume.photoUrl}}"
+        class="resume-thumb"
+        src="{{resume.photoUrl}}"
+        mode="aspectFill"
+      />
+      <view wx:else class="doc-icon-large">📄</view>
+      <view class="preview-info">
+        <text class="preview-title">{{resume.title}}</text>
+        <text class="preview-meta">更新于 {{resume.updatedAt}} · {{resume.pages}}页</text>
+      </view>
+    </view>
+
+    <view class="preview-content" wx:if="{{resume.previewUrls.length > 0}}">
+      <text class="preview-pages-label">共 {{resume.pages}} 页</text>
+      <image
+        wx:for="{{resume.previewUrls}}"
+        wx:key="*this"
+        class="preview-page-img"
+        src="{{item}}"
+        mode="widthFix"
+      />
+    </view>
+    <view class="preview-content text-preview" wx:elif="{{resume.content}}">
+      <text class="content-snippet">{{resume.contentPreview}}</text>
+    </view>
+    <view class="preview-content empty-preview" wx:else>
+      <text class="empty-preview-text">暂无预览，可查看或下载原件</text>
+    </view>
+  </view>
+
+  <view class="action-grid">
+    <button class="grid-btn" bindtap="handleView">
+      <text class="grid-icon">👁</text>
+      <text>查看原件</text>
+    </button>
+    <button class="grid-btn" bindtap="handleDownload">
+      <text class="grid-icon">⬇</text>
+      <text>下载 PDF</text>
+    </button>
+    <button class="grid-btn" bindtap="handleEdit">
+      <text class="grid-icon">✏️</text>
+      <text>编辑</text>
+    </button>
+    <button class="grid-btn danger" bindtap="showDeleteConfirm">
+      <text class="grid-icon">🗑</text>
+      <text>删除</text>
+    </button>
+  </view>
+</view>
+
+<view class="page empty-state" wx:else>
+  <view class="empty-icon">😕</view>
+  <text class="empty-title">简历不存在</text>
+  <text class="empty-desc">该简历可能已被删除</text>
+  <button class="btn-primary empty-btn" bindtap="goBack">返回</button>
+</view>
+
+<view class="overlay" wx:if="{{showDeleteModal}}" bindtap="hideDeleteConfirm">
+  <view class="modal" catchtap="">
+    <view class="modal-title">确认删除</view>
+    <view class="modal-content">删除后无法恢复，确定要删除这份简历吗？</view>
+    <view class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" bindtap="hideDeleteConfirm">取消</button>
+      <button class="modal-btn modal-btn-confirm" bindtap="confirmDelete">删除</button>
+    </view>
+  </view>
+</view>

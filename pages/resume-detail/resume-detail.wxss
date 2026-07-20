@@ -1,0 +1,153 @@
+.preview-card {
+  padding: 32rpx;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.doc-icon-large {
+  width: 80rpx;
+  height: 80rpx;
+  background: var(--primary-light);
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  font-size: 40rpx;
+}
+
+.resume-thumb {
+  width: 80rpx;
+  height: 108rpx;
+  border-radius: 12rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+  background: var(--bg-color);
+}
+
+.preview-page-img {
+  width: 100%;
+  border-radius: var(--radius-md);
+  margin-bottom: 16rpx;
+}
+
+.preview-pages-label {
+  display: block;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-bottom: 16rpx;
+}
+
+.text-preview {
+  max-height: 400rpx;
+  overflow: hidden;
+}
+
+.content-snippet {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.empty-preview-text {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  text-align: center;
+  display: block;
+  padding: 40rpx 0;
+}
+
+.preview-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.preview-meta {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.preview-content {
+  background: var(--bg-color);
+  border-radius: var(--radius-md);
+  padding: 32rpx;
+}
+
+.resume-line {
+  height: 16rpx;
+  background: rgba(60, 60, 67, 0.08);
+  border-radius: 8rpx;
+  margin-bottom: 16rpx;
+}
+
+.resume-line.title-line {
+  width: 40%;
+  height: 20rpx;
+  background: rgba(60, 60, 67, 0.15);
+}
+
+.resume-line.long {
+  width: 95%;
+}
+
+.resume-line.medium {
+  width: 75%;
+}
+
+.resume-line.short {
+  width: 50%;
+}
+
+.resume-section-gap {
+  height: 24rpx;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+.grid-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 160rpx;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  font-size: 28rpx;
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+.grid-btn::after {
+  border: none;
+}
+
+.grid-btn.danger {
+  color: var(--danger);
+}
+
+.grid-icon {
+  font-size: 40rpx;
+  margin-bottom: 12rpx;
+}
+
+.empty-btn {
+  width: 320rpx !important;
+  height: 80rpx !important;
+}

@@ -1,0 +1,12 @@
+<view class="score-ring score-ring--{{sizeClass}}" style="width: {{size}}rpx; height: {{size}}rpx;">
+  <canvas
+    type="2d"
+    id="scoreCanvas"
+    class="score-canvas"
+    style="width: {{size}}rpx; height: {{size}}rpx;"
+  ></canvas>
+  <view class="score-center">
+    <text class="score-value" style="font-size: {{valueFont}}rpx;">{{score}}</text>
+    <text class="score-label" wx:if="{{labelVisible}}" style="font-size: {{labelFont}}rpx;">匹配度</text>
+  </view>
+</view>

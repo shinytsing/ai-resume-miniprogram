@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="preview-toolbar card">
+    <view class="toolbar-info">
+      <view class="toolbar-main">
+        <text class="toolbar-title">{{name}}</text>
+      </view>
+      <view class="toolbar-badge" wx:if="{{!isOriginal && score > 0}}">
+        <text class="toolbar-badge-num">{{score}}</text>
+        <text class="toolbar-badge-label">匹配度</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="preview-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <!-- 原件 / 优化版：按页 PDF 预览 -->
+    <view wx:if="{{previewPages.length > 0}}" class="preview-original">
+      <image
+        wx:for="{{previewPages}}"
+        wx:key="*this"
+        class="pdf-preview-img"
+        src="{{item}}"
+        mode="widthFix"
+        show-menu-by-longpress
+      />
+      <text class="preview-hint">{{isOriginal ? ('上传原件预览 · 共 ' + previewPages.length + ' 页') : ('优化版简历预览 · 共 ' + previewPages.length + ' 页')}}</text>
+    </view>
+
+    <!-- 兜底：无预览图时文本展示 -->
+    <view wx:else class="resume-page card">
+      <view class="resume-header" wx:if="{{photoUrl}}">
+        <image class="resume-avatar" src="{{photoUrl}}" mode="aspectFill" />
+        <view class="resume-header-text">
+          <text class="resume-header-title">{{name}}</text>
+          <text class="resume-header-sub" wx:if="{{!isOriginal && score > 0}}">匹配度 {{score}} 分</text>
+        </view>
+      </view>
+      <text class="resume-full">{{resumeContent || '暂无简历内容'}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="export-bar">
+    <button wx:if="{{!isOriginal && generationId && versionId}}" class="export-btn edit-btn" bindtap="goEdit">编辑</button>
+    <button class="export-btn pdf-btn" bindtap="exportPDF">导出 PDF</button>
+    <button wx:if="{{pdfUrl || isOriginal}}" class="export-btn orig-btn" bindtap="openPdfDirect">
+      {{isOriginal ? '原始 PDF' : '打开 PDF'}}
+    </button>
+  </view>
+</view>

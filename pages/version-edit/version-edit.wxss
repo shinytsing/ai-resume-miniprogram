@@ -1,0 +1,8 @@
+@import "../resume-edit/resume-edit.wxss";
+
+.version-name {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  padding: 16rpx 0;
+}

@@ -1,0 +1,24 @@
+page {
+  --bg-color: #F5F5F7;
+  --card-bg: #FFFFFF;
+  --primary: #007AFF;
+  --primary-light: rgba(0, 122, 255, 0.1);
+  --text-primary: #1D1D1F;
+  --text-secondary: #86868B;
+  --text-tertiary: #AEAEB2;
+  --border-color: rgba(60, 60, 67, 0.12);
+  --shadow-card: 0 4rpx 32rpx rgba(0, 0, 0, 0.06);
+  --radius-sm: 16rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 24rpx;
+  --radius-xl: 32rpx;
+  --wechat-green: #07C160;
+  --wechat-green-light: rgba(7, 193, 96, 0.12);
+  --member-gold-start: #FFD700;
+  --member-gold-end: #FFA500;
+  --member-text: #B8860B;
+  --danger: #FF3B30;
+  --warning: #FF9500;
+  --success: #34C759;
+  --safe-bottom: env(safe-area-inset-bottom);
+}

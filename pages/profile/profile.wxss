@@ -1,0 +1,203 @@
+.user-card {
+  padding: 32rpx;
+}
+
+.user-main {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 120rpx;
+  height: 120rpx;
+  margin-right: 24rpx;
+}
+
+.avatar-wrap.member {
+  padding: 4rpx;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFE082 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 16rpx rgba(255, 193, 7, 0.4);
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #E8E8ED;
+}
+
+.avatar-wrap.member .avatar {
+  width: calc(100% - 8rpx);
+  height: calc(100% - 8rpx);
+  margin: 4rpx;
+}
+
+.wechat-badge {
+  position: absolute;
+  right: -2rpx;
+  bottom: -2rpx;
+  width: 36rpx;
+  height: 36rpx;
+  background: var(--wechat-green);
+  border-radius: 50%;
+  border: 3rpx solid #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wechat-icon {
+  width: 20rpx;
+  height: 16rpx;
+  background: #FFFFFF;
+  border-radius: 8rpx 8rpx 4rpx 4rpx;
+  position: relative;
+}
+
+.wechat-icon::before,
+.wechat-icon::after {
+  content: '';
+  position: absolute;
+  width: 4rpx;
+  height: 4rpx;
+  background: var(--wechat-green);
+  border-radius: 50%;
+  top: 5rpx;
+}
+
+.wechat-icon::before {
+  left: 4rpx;
+}
+
+.wechat-icon::after {
+  right: 4rpx;
+}
+
+.user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.member-star {
+  font-size: 18rpx;
+  margin-right: 4rpx;
+}
+
+.wechat-id {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+.user-info .tag {
+  margin-top: 10rpx;
+}
+
+.stats-row {
+  display: flex;
+  align-items: center;
+  margin-top: 32rpx;
+  padding-top: 28rpx;
+  border-top: 1rpx solid var(--border-color);
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.stat-label {
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 48rpx;
+  background: var(--border-color);
+}
+
+.section-title-left {
+  display: flex;
+  align-items: center;
+}
+
+.upload-btn-icon {
+  font-size: 32rpx;
+  margin-right: 4rpx;
+}
+
+.doc-icon-bg {
+  background: var(--primary-light) !important;
+}
+
+.doc-icon-inner {
+  width: 28rpx;
+  height: 36rpx;
+  background: var(--primary);
+  border-radius: 4rpx;
+  position: relative;
+}
+
+.doc-icon-inner::before {
+  content: '';
+  position: absolute;
+  top: 8rpx;
+  left: 6rpx;
+  right: 6rpx;
+  height: 3rpx;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8rpx 0 rgba(255, 255, 255, 0.7), 0 16rpx 0 rgba(255, 255, 255, 0.7);
+}
+
+.resume-item {
+  border-radius: 0;
+}
+
+.icon-orange {
+  background: rgba(255, 149, 0, 0.12) !important;
+}
+
+.icon-green {
+  background: rgba(52, 199, 89, 0.12) !important;
+}
+
+.icon-gray {
+  background: rgba(60, 60, 67, 0.08) !important;
+}
+
+.setting-emoji {
+  font-size: 32rpx;
+}
+
+.empty-btn {
+  width: 320rpx !important;
+  height: 80rpx !important;
+  font-size: 28rpx !important;
+}

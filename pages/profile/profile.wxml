@@ -1,0 +1,123 @@
+<view class="page">
+  <view class="page-header">
+    <text class="page-title">我的</text>
+    <text class="page-subtitle">管理您的简历库</text>
+  </view>
+
+  <!-- 用户信息卡片 -->
+  <view class="user-card card" bindtap="onUserCardTap">
+    <view class="user-main">
+      <view class="avatar-wrap {{userInfo.isMember ? 'member' : ''}}">
+        <image class="avatar" src="{{userInfo.avatarUrl || defaultAvatar}}" mode="aspectFill" />
+        <view class="wechat-badge">
+          <view class="wechat-icon"></view>
+        </view>
+      </view>
+      <view class="user-info">
+        <view class="name-row">
+          <text class="user-name">{{userInfo.nickName}}</text>
+          <view class="tag-member" wx:if="{{userInfo.isMember}}">
+            <text class="member-star">★</text>
+            <text>会员</text>
+          </view>
+        </view>
+        <text class="wechat-id">微信号：{{userInfo.wechatId}}</text>
+        <view class="tag tag-green" wx:if="{{userInfo.isAuthorized}}">已授权</view>
+      </view>
+      <view class="list-item-arrow"></view>
+    </view>
+
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-value">{{userInfo.stats.resumeVersions}}</text>
+        <text class="stat-label">简历版本</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{userInfo.stats.monthlyGenerated}}</text>
+        <text class="stat-label">本月生成</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{userInfo.stats.exported}}</text>
+        <text class="stat-label">已导出</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 简历库 -->
+  <view class="section">
+    <view class="section-title">
+      <view class="section-title-left">
+        <text class="section-title-text">简历库</text>
+        <text class="section-badge" wx:if="{{resumes.length}}">{{resumes.length}}</text>
+      </view>
+      <button class="btn-text" bindtap="goUpload">
+        <text class="upload-btn-icon">↑</text>
+        <text>上传</text>
+      </button>
+    </view>
+
+    <view class="card" wx:if="{{resumes.length > 0}}">
+      <view
+        class="resume-item list-item"
+        wx:for="{{resumes}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goResumeDetail"
+      >
+        <view class="list-item-icon doc-icon-bg">
+          <view class="doc-icon-inner"></view>
+        </view>
+        <view class="list-item-content">
+          <text class="list-item-title">{{item.title}}</text>
+          <text class="list-item-desc">更新于 {{item.updatedAt}} · {{item.pages}}页</text>
+        </view>
+        <view class="list-item-arrow"></view>
+      </view>
+    </view>
+
+    <view class="card empty-state" wx:else>
+      <view class="empty-icon">📄</view>
+      <text class="empty-title">暂无简历</text>
+      <text class="empty-desc">上传您的第一份简历，开始简历优化之旅</text>
+      <button class="btn-primary empty-btn" bindtap="goUpload">上传简历</button>
+    </view>
+  </view>
+
+  <!-- 设置 -->
+  <view class="section">
+    <view class="card">
+      <view class="list-item" bindtap="onSettingTap" data-type="notification">
+        <view class="list-item-icon icon-orange">
+          <text class="setting-emoji">🔔</text>
+        </view>
+        <view class="list-item-content">
+          <text class="list-item-title">通知设置</text>
+          <text class="list-item-desc">导出完成、生成提醒</text>
+        </view>
+        <view class="list-item-arrow"></view>
+      </view>
+      <view class="list-item" bindtap="onSettingTap" data-type="privacy">
+        <view class="list-item-icon icon-green">
+          <text class="setting-emoji">🔒</text>
+        </view>
+        <view class="list-item-content">
+          <text class="list-item-title">隐私与数据</text>
+          <text class="list-item-desc">数据存储与安全</text>
+        </view>
+        <view class="list-item-arrow"></view>
+      </view>
+      <view class="list-item" bindtap="onSettingTap" data-type="general">
+        <view class="list-item-icon icon-gray">
+          <text class="setting-emoji">⚙️</text>
+        </view>
+        <view class="list-item-content">
+          <text class="list-item-title">通用设置</text>
+          <text class="list-item-desc">语言、缓存管理</text>
+        </view>
+        <view class="list-item-arrow"></view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,29 @@
+<view class="page" wx:if="{{!loading}}">
+  <view class="card form-card">
+    <view class="field">
+      <text class="label">版本名称</text>
+      <text class="version-name">{{versionName}}</text>
+    </view>
+    <view class="field">
+      <text class="label">简历正文</text>
+      <text class="hint">编辑后保存将重新生成 PDF，可直接导出</text>
+      <textarea
+        class="textarea"
+        value="{{content}}"
+        bindinput="onContentInput"
+        placeholder="编辑优化版简历全文..."
+        maxlength="-1"
+        auto-height
+      />
+      <text class="char-count">{{contentLength}} 字</text>
+    </view>
+  </view>
+
+  <button class="btn-primary save-btn" bindtap="handleSave" disabled="{{saving || !canSave}}">
+    {{saving ? '保存并生成 PDF...' : '保存并导出'}}
+  </button>
+</view>
+
+<view class="page loading-page" wx:else>
+  <text class="loading-text">加载中...</text>
+</view>

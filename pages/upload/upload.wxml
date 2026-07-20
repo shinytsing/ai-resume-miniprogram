@@ -1,0 +1,58 @@
+<view class="page">
+  <view class="page-header">
+    <text class="page-title">上传简历</text>
+    <text class="page-subtitle">支持 PDF、Word 格式，最大 10MB</text>
+  </view>
+
+  <!-- 仅 idle / uploading 可点击选文件，避免成功后误触再次打开文件选择器 -->
+  <view
+    class="upload-zone card {{uploadStatus === 'uploading' ? 'has-file' : ''}}"
+    wx:if="{{uploadStatus === 'idle' || uploadStatus === 'uploading'}}"
+    bindtap="chooseFile"
+  >
+    <block wx:if="{{uploadStatus === 'idle'}}">
+      <view class="upload-icon-large">📁</view>
+      <text class="upload-title">点击选择文件</text>
+      <text class="upload-desc">从聊天记录或文件中选择简历</text>
+      <text class="upload-formats">PDF · DOC · DOCX</text>
+    </block>
+
+    <block wx:elif="{{uploadStatus === 'uploading'}}">
+      <view class="upload-icon-large">⏳</view>
+      <text class="upload-title">{{fileName}}</text>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progress}}%;"></view>
+      </view>
+      <text class="upload-desc">上传中 {{progress}}%</text>
+    </block>
+  </view>
+
+  <view class="upload-zone card has-file" wx:elif="{{uploadStatus === 'success'}}">
+    <view class="upload-icon-large success">✅</view>
+    <text class="upload-title">上传成功</text>
+    <text class="upload-desc">{{fileName}}</text>
+  </view>
+
+  <view class="upload-zone card has-file" wx:elif="{{uploadStatus === 'error'}}">
+    <view class="upload-icon-large error">❌</view>
+    <text class="upload-title">上传失败</text>
+    <text class="upload-desc">{{errorMessage}}</text>
+    <button class="btn-text retry-btn" bindtap="chooseFile">重新上传</button>
+  </view>
+
+  <view class="tips-card card">
+    <text class="tips-title">上传提示</text>
+    <view class="tip-item" wx:for="{{tips}}" wx:key="*this">
+      <view class="tip-dot"></view>
+      <text class="tip-text">{{item}}</text>
+    </view>
+  </view>
+
+  <button
+    class="btn-primary submit-btn"
+    wx:if="{{uploadStatus === 'success'}}"
+    bindtap="confirmUpload"
+  >
+    确认添加
+  </button>
+</view>
